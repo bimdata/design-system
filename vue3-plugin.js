@@ -38,7 +38,7 @@ const pluginFactory = cfg => {
       // DIRECTIVES
       if (!cfg || cfg.directives !== false) {
         Object.entries(Directives).forEach(([directiveName, directive]) =>
-          app.directive(directiveName.split("BIMData")[1], directive)
+          app.directive(directiveName.split("BIMData")[1], directive),
         );
       }
     },
