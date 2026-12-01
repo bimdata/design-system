@@ -9,7 +9,6 @@ import * as Directives from "./src/BIMDataDirectives/index.js";
  *    includedComponents?: string[],
  *    excludedComponents?: string[],
  *    directives?: boolean,
- *    iconFallback?: boolean,
  *  }
  * } [cfg]
  */
