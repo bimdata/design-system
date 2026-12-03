@@ -8,21 +8,29 @@
       success,
       dark: isDark,
     }"
-    :style="{ 'min-width': width, 'min-height': height }"
+    :style="{
+      'min-width': width,
+      'min-height': height,
+    }"
   >
+    <label :for="name">{{ label }}</label>
     <textarea
       ref="textarea"
       :name="name"
       :id="name"
       :value="modelValue"
       :placeholder="placeholder"
-      :style="`${resizable ? '' : 'resize: none;'}`"
+      :style="{
+        resize: resizable ? null : 'none',
+        '--bimdata-textarea--background-color': backgroundColor,
+        '--bimdata-textarea--border-radius': borderRadius,
+        '--bimdata-textarea--border': borderColor
+          ? `1px solid ${borderColor}`
+          : null,
+      }"
       @input="onInput"
       v-bind="$attrs"
     />
-
-    <label :for="name">{{ label }}</label>
-    <span class="bar"></span>
     <span v-if="error" class="error">{{ errorMessage }}</span>
     <span v-if="success" class="success">{{ successMessage }}</span>
   </div>
@@ -85,6 +93,18 @@ export default {
     fitContent: {
       type: Boolean,
       default: false,
+    },
+    borderRadius: {
+      type: String,
+      default: "8px",
+    },
+    backgroundColor: {
+      type: String,
+      default: "var(--color-silver-light)",
+    },
+    borderColor: {
+      type: String,
+      default: null,
     },
   },
   emits: ["update:modelValue"],

@@ -1,7 +1,10 @@
 <template>
   <main class="article article-textarea">
     <div class="article-wrapper">
-      <BIMDataText component="h1" :color="currentTheme === 'theme-dark' ? 'color-white' : 'color-primary'">
+      <BIMDataText
+        component="h1"
+        :color="currentTheme === 'theme-dark' ? 'color-white' : 'color-primary'"
+      >
         {{ $route.name }}
       </BIMDataText>
       <ComponentCode
@@ -17,6 +20,7 @@
             v-model="textarea"
             :autofocus="autofocus"
             :placeholder="getPlaceholder()"
+            :borderRadius="borderRadiusInput"
             :disabled="disabled"
             :readonly="readonly"
             :fitContent="fitContent"
@@ -25,6 +29,8 @@
             :successMessage="successMessage"
             :error="error"
             :errorMessage="errorMessage"
+            :backgroundColor="backgroundColorInput"
+            :borderColor="borderColorInput"
           />
         </template>
 
@@ -35,6 +41,21 @@
           <BIMDataCheckbox text="readonly" v-model="readonly" />
           <BIMDataCheckbox text="fitContent" v-model="fitContent" />
           <BIMDataCheckbox text="resizable" v-model="resizable" />
+          <BIMDataInput
+            v-model="borderRadiusInput"
+            label="Change border-radius"
+            backgroundColor="white"
+          />
+          <BIMDataInput
+            v-model="backgroundColorInput"
+            label="Change background-color"
+            backgroundColor="white"
+          />
+          <BIMDataInput
+            v-model="borderColorInput"
+            label="Change border-color"
+            backgroundColor="white"
+          />
           <BIMDataCheckbox text="success" v-model="success" />
           <BIMDataInput v-model="successMessage" placeholder="successMessage" />
           <BIMDataCheckbox text="error" v-model="error" />
@@ -62,6 +83,7 @@
               {{ successMessage ? "successMessage" : "" }}
               {{ error ? "error" : "" }}
               {{ errorMessage ? "errorMessage" : "" }}
+              {{ getInputAttributes() }}
             /&gt;
           </pre>
         </template>
@@ -115,6 +137,9 @@ export default {
       successMessage: "",
       error: false,
       errorMessage: "",
+      borderRadiusInput: "8px",
+      backgroundColorInput: "var(--color-silver-light)",
+      borderColorInput: "",
       propsData: [
         ["Props", "Type", "Default value", "Description"],
         [
@@ -158,6 +183,24 @@ export default {
           "Boolean",
           "true",
           "Use this boolean to make textarea resizable",
+        ],
+        [
+          "borderRadius",
+          "String",
+          "8px",
+          "Use this props to change the border-radius of the textarea.",
+        ],
+        [
+          "backgroundColor",
+          "String",
+          "var(--color-silver-light)",
+          "Use this props to change the background-color of the textarea. Ignored in dark mode.",
+        ],
+        [
+          "borderColor",
+          "String",
+          "null",
+          "Use this props to add a 1px solid border of this color. No border if not set.",
         ],
         [
           "success",
@@ -204,6 +247,15 @@ export default {
         this.placeholder = true;
         return "placeholder here";
       }
+    },
+    getInputAttributes() {
+      const attrs = [];
+      if (this.borderRadiusInput)
+        attrs.push(`borderRadius="${this.borderRadiusInput}"`);
+      if (this.backgroundColorInput)
+        attrs.push(`backgroundColor="${this.backgroundColorInput}"`);
+      if (this.borderColorInput)
+        attrs.push(`borderColor="${this.borderColorInput}"`);
     },
   },
 };
